@@ -1,0 +1,289 @@
+/* 3D European Roulette — style.css
+   - modern, dense layout (no empty margins)
+   - tilt + perspective for realistic wheel
+*/
+
+:root{
+  --bg-grad-1: #071022;
+  --bg-grad-2: #081427;
+  --card: #071325;
+  --accent: #f6c84c;
+  --accent-2: #ffd36b;
+  --muted: #98a6b6;
+  --glass: rgba(255,255,255,0.03);
+  --green: #0fb56b;
+  --red: #e24646;
+  --panel-pad: 18px;
+  --ui-radius: 12px;
+  --wheel-size: 520px; /* base size, responsive */
+}
+
+/* page layout fills viewport — no empty space */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg-grad-1),var(--bg-grad-2) 140%);
+  color: #e8f0fb;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  padding:18px;
+  gap:18px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* main layout: left wheel + right betting table, dense and adaptive */
+.layout{
+  display:grid;
+  grid-template-columns: minmax(420px,520px) 1fr;
+  gap:18px;
+  width:100%;
+  max-width:1400px;
+  align-items:start;
+}
+
+/* LEFT PANEL: wheel & controls */
+.left-panel{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  padding:var(--panel-pad);
+  border-radius:var(--ui-radius);
+  box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  height:100%;
+}
+
+/* stage centers the wheel and provides perspective */
+.wheel-stage{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:6px;
+}
+
+/* subtle shadow under wheel */
+.wheel-shadow{
+  width: calc(var(--wheel-size) * 0.98);
+  height: 40px;
+  background: radial-gradient(closest-side, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
+  filter: blur(14px);
+  transform: translateY(44px);
+  border-radius:50%;
+  position:absolute;
+  z-index:1;
+}
+
+/* perspective container (affects child 3D transforms) */
+.wheel-3d{
+  width:var(--wheel-size);
+  height:var(--wheel-size);
+  perspective:1200px;
+  position:relative;
+  z-index:5;
+}
+
+/* marker — fixed "pointer" above wheel */
+.marker{
+  position:absolute;
+  left:50%;
+  top: -12px;
+  transform: translateX(-50%);
+  width:26px;
+  height:26px;
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  box-shadow: 0 8px 20px rgba(246,200,76,0.12);
+  z-index: 120;
+}
+
+/* THE WHEEL (rotated in JS) */
+.wheel{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  transform-style: preserve-3d;
+  position:relative;
+  transition: transform 4s cubic-bezier(.16,.9,.16,1);
+  will-change: transform;
+  z-index:10;
+  box-shadow: inset 0 12px 40px rgba(0,0,0,0.45), 0 18px 60px rgba(0,0,0,0.5);
+  background: linear-gradient(180deg,#061423,#0b2230);
+  display:block;
+  overflow:visible;
+}
+
+/* segments: we will set conic-gradient background in JS inside .segments */
+.segments{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  z-index:1;
+  transform: translateZ(2px);
+}
+
+/* numbers are placed above segments with slight raised pocket */
+.numbers{
+  position:absolute;
+  inset:0;
+  z-index:18;
+  transform: translateZ(30px); /* raised above pockets for depth */
+}
+
+/* each number label */
+.num{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform-origin: 0 -210px;
+  padding:6px 8px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:14px;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* hub / spindle */
+.hub{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%,-50%) translateZ(60px);
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, #101820, #071217 60%);
+  box-shadow: inset 0 8px 18px rgba(255,255,255,0.02), 0 10px 30px rgba(0,0,0,0.6);
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hub-inner{
+  width:34px;height:34px;border-radius:50%;
+  background: linear-gradient(180deg,#ffd36b,#f6c84c);
+  box-shadow: 0 6px 18px rgba(246,200,76,0.2);
+}
+
+/* controls area */
+.controls{display:flex;flex-direction:column;gap:12px}
+.control-row{display:flex;gap:10px;align-items:center}
+.info-row{justify-content:space-between}
+
+/* buttons */
+.btn{
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+  letter-spacing:0.6px;
+  box-shadow: 0 6px 18px rgba(4,8,18,0.45);
+}
+.btn.primary{
+  background: linear-gradient(180deg,var(--accent),var(--accent-2));
+  color: #071023;
+}
+.btn.ghost{
+  background: transparent;
+  color: var(--muted);
+  border:1px solid rgba(255,255,255,0.04);
+}
+.btn.accent{
+  background: linear-gradient(180deg,#ffd1b8,#ffb07a);
+  color:#081216;
+}
+
+/* right panel */
+.right-panel{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  padding:var(--panel-pad);
+  border-radius:var(--ui-radius);
+  box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-height: calc(var(--wheel-size) + 30px);
+}
+
+/* chip palette and top summary */
+.panel-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.chip-palette{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{
+  padding:8px 12px;
+  border-radius:10px;
+  background: linear-gradient(180deg,#fff,#f3f3f3);
+  color:#071023;
+  font-weight:800;
+  border: 1px solid rgba(0,0,0,0.06);
+  cursor:pointer;
+  box-shadow: 0 6px 14px rgba(2,6,23,0.25);
+}
+.chip:focus{outline:2px solid rgba(234,179,8,0.25)}
+.selected-chip{color:var(--muted);font-weight:600;}
+
+/* betting table: compact grid — no whitespace */
+.betting-table{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:10px;
+  padding:10px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:8px;
+  align-content:start;
+  overflow:auto;
+  max-height: calc(var(--wheel-size) - 160px);
+}
+
+/* cell styling */
+.bet-cell{
+  background: rgba(0,0,0,0.18);
+  border-radius:8px;
+  padding:12px;
+  text-align:center;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.03);
+}
+.bet-cell.green{background:linear-gradient(180deg, rgba(15,181,107,0.14), rgba(15,181,107,0.08));}
+.bet-cell.red{background:linear-gradient(180deg, rgba(226,70,70,0.12), rgba(226,70,70,0.06));}
+.bet-cell.placed{outline: 3px solid rgba(234,179,8,0.26)}
+
+/* actions at bottom */
+.panel-actions{display:flex;justify-content:flex-end;gap:8px}
+
+/* history */
+.history{
+  margin-top:6px;
+  background: rgba(255,255,255,0.02);
+  padding:10px;border-radius:8px;
+  max-height:110px;overflow:auto;font-size:13px;color:var(--muted);
+}
+
+/* small helpers */
+.label{font-size:12px;color:var(--muted)}
+.value{font-size:20px;font-weight:800}
+
+/* responsive */
+@media (max-width:1100px){
+  .layout{grid-template-columns: 1fr; align-items:center}
+  .right-panel{min-height: auto}
+  :root{--wheel-size:420px}
+}
+
+@media (max-width:520px){
+  :root{--wheel-size:320px}
+  .chip{padding:6px 8px}
+}

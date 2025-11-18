@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>European Roulette — 3D</title>
+
+  <!-- Optional: modern system font + nicer fallback -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="left-panel">
+      <div class="wheel-stage">
+        <div class="wheel-shadow"></div>
+
+        <!-- perspective container -->
+        <div class="wheel-3d" id="wheelStage">
+          <!-- Outer rim / wheel (this will be rotated in JS) -->
+          <div id="wheel" class="wheel">
+            <div id="segments" class="segments" aria-hidden="true"></div>
+            <div id="numbers" class="numbers" aria-hidden="true"></div>
+
+            <!-- wheel hub -->
+            <div class="hub">
+              <div class="hub-inner"></div>
+            </div>
+          </div>
+          <!-- marker (fixed in world, not rotating) -->
+          <div class="marker" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-row">
+          <button id="spinBtn" class="btn primary">SPIN</button>
+          <button id="fastSpinBtn" class="btn accent">FAST</button>
+          <button id="clearBtn" class="btn ghost">CLEAR</button>
+        </div>
+        <div class="control-row info-row">
+          <div class="info-block">
+            <div class="label">Баланс</div>
+            <div id="balance" class="value">€1000</div>
+          </div>
+          <div class="info-block">
+            <div class="label">Последен резултат</div>
+            <div id="lastResult" class="value dash">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <div class="panel-top">
+        <div class="chip-palette" id="chipPalette">
+          <button class="chip" data-value="1">€1</button>
+          <button class="chip" data-value="5">€5</button>
+          <button class="chip" data-value="10">€10</button>
+          <button class="chip" data-value="50">€50</button>
+          <div class="selected-chip">Избрано: <span id="selectedChip">—</span></div>
+        </div>
+
+        <div class="bet-summary">
+          <div class="label small">Общо заложено</div>
+          <div id="totalBet" class="value">€0</div>
+        </div>
+      </div>
+
+      <div id="bettingTable" class="betting-table" aria-label="Betting table"></div>
+
+      <div class="panel-actions">
+        <button id="repeatBtn" class="btn ghost">Repeat</button>
+        <button id="placeBtn" class="btn primary">Place Bet</button>
+      </div>
+
+      <div id="history" class="history" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
